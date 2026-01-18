@@ -124,7 +124,9 @@ class WyomingTtsProvider(tts.TextToSpeechEntity):
             async with AsyncTcpClient(self.service.host, self.service.port) as client:
                 voice: SynthesizeVoice | None = None
                 if voice_name is not None:
-                    voice = SynthesizeVoice(name=voice_name, speaker=voice_speaker)
+                    voice = SynthesizeVoice(
+                        name=voice_name, speaker=voice_speaker, language=language
+                    )
 
                 synthesize = Synthesize(text=message, voice=voice)
                 await client.write_event(synthesize.event())
@@ -172,7 +174,9 @@ class WyomingTtsProvider(tts.TextToSpeechEntity):
         voice_speaker: str | None = request.options.get(ATTR_SPEAKER)
         voice: SynthesizeVoice | None = None
         if voice_name is not None:
-            voice = SynthesizeVoice(name=voice_name, speaker=voice_speaker)
+            voice = SynthesizeVoice(
+                name=voice_name, speaker=voice_speaker, language=request.language
+            )
 
         client = AsyncTcpClient(self.service.host, self.service.port)
         await client.connect()

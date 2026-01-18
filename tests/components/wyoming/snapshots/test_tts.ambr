@@ -75,6 +75,7 @@
       'data': dict({
         'text': 'Hello world',
         'voice': dict({
+          'language': 'en-US',
           'name': 'voice1',
           'speaker': 'speaker1',
         }),
